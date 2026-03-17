@@ -1,0 +1,9 @@
+original/
+work/
+dist/
+*.asar
+*.asar.unpacked/
+.DS_Store
+node_modules/
+.vscode/
+.idea/

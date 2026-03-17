@@ -1,0 +1,26 @@
+# Step 5: Repack the .asar
+
+Pack `work/` into a new archive:
+
+```bash
+mkdir -p dist/
+npx @electron/asar pack work/ dist/app.asar
+npx @electron/asar list dist/app.asar   # verify contents
+```
+
+## Deploy
+
+`dist/app.asar` is gitignored. Copy it manually to the app's resources directory:
+
+```bash
+# Backup the original first
+cp /path/to/app.asar /path/to/app.asar.bak
+
+# Replace with your patched version
+cp dist/app.asar /path/to/app.asar
+```
+
+The resources directory is typically:
+- **macOS:** `/Applications/AppName.app/Contents/Resources/app.asar`
+- **Linux:** `/opt/AppName/resources/app.asar`
+- **Windows:** `C:\Program Files\AppName\resources\app.asar`
