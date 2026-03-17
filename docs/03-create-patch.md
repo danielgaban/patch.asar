@@ -3,7 +3,7 @@
 After editing files in `work/`, capture your changes as a patch:
 
 ```bash
-diff -ruN original/ work/ > patches/NNN-short-description.patch
+diff -ruN --strip-trailing-cr original/ work/ > patches/NNN-short-description.patch
 git add patches/NNN-short-description.patch
 git commit -m "patch: add NNN-short-description"
 ```
